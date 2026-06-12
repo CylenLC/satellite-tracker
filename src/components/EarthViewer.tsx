@@ -156,7 +156,7 @@ export default function EarthViewer({
 
     const closest = Cesium.JulianDate.fromDate(new Date(activeWindow.closestTime));
     viewer.clock.currentTime = closest;
-    viewer.clock.shouldAnimate = false;
+    viewer.clock.shouldAnimate = true;
   }, [activeWindow]);
 
   useEffect(() => {

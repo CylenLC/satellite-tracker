@@ -264,19 +264,18 @@ export default function SatelliteApp() {
 
           <section className="section">
             <div className="section-title">Time playback</div>
-            <div className="field">
-              <label htmlFor="playback-speed">速度</label>
-              <select
-                id="playback-speed"
-                value={playbackMultiplier}
-                onChange={(event) => setPlaybackMultiplier(Number(event.target.value) as PlaybackMultiplier)}
-              >
-                {PLAYBACK_MULTIPLIERS.map((multiplier) => (
-                  <option key={multiplier} value={multiplier}>
-                    {multiplier}x
-                  </option>
-                ))}
-              </select>
+            <div className="segmented-control" aria-label="Time playback speed">
+              {PLAYBACK_MULTIPLIERS.map((multiplier) => (
+                <button
+                  key={multiplier}
+                  className={playbackMultiplier === multiplier ? "active" : ""}
+                  type="button"
+                  onClick={() => setPlaybackMultiplier(multiplier)}
+                  aria-pressed={playbackMultiplier === multiplier}
+                >
+                  {multiplier}x
+                </button>
+              ))}
             </div>
           </section>
 
